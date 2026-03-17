@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EC Orthotics &mdash; Professional Foot Clinic, Downtown Toronto</title>
+<meta name="description" content="EC Orthotics is a professional foot clinic in downtown Toronto. Custom orthotics, compression stockings, laser therapy, chiropody, and more. Steps from Queen subway station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- OPTION A ← ACTIVE -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette */
+  --cream:      #FAF8F5;
+  --cream-deep: #F3F0EB;
+  --white:      #FFFFFF;
+  --blue:       var(--brand-primary);
+  --blue-soft:  var(--brand-primary-soft);
+  --stone:      #C8C0B4;
+  --ink:        #1C1916;
+  --body-txt:   #5A534C;
+  --light-txt:  #9E9590;
+
+  /* EC Orthotics brand blue */
+  --brand-primary:      #1976D2;
+  --brand-primary-soft: #E3F2FD;
+
+  /* OPTION A — Cormorant Garamond + Jost */
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'Jost', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--cream); color: var(--ink); overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+.container { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+/* BUTTONS */
+.btn-primary { display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:13px 28px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s,transform .15s; }
+.btn-primary:hover { background:#1565C0;transform:translateY(-1px); }
+.btn-outline-dark { display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink);padding:12px 27px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);cursor:pointer;transition:all .2s; }
+.btn-outline-dark:hover { background:var(--ink);color:#fff; }
+.btn-outline-light { display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;padding:12px 27px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);cursor:pointer;transition:all .2s; }
+.btn-outline-light:hover { background:rgba(255,255,255,.1);border-color:#fff; }
+.btn-stone { display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink);padding:12px 27px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--stone);cursor:pointer;transition:all .2s; }
+.btn-stone:hover { border-color:var(--ink); }
+.btn-cream { display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--ink);padding:13px 28px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;transition:all .2s; }
+.btn-cream:hover { background:#fff; }
+
+/* HEADER — white background to match EC Orthotics logo */
+header { position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--stone); }
+.header-inner { max-width:1160px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:72px; }
+.logo-wrap { display:flex;align-items:center;gap:12px; }
+.logo-text { display:flex;flex-direction:column;line-height:1; }
+.logo-main { font-family:var(--ff-display);font-size:18px;font-weight:600;color:var(--ink);letter-spacing:.03em; }
+.logo-sub-text { font-family:var(--ff-body);font-size:9px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--light-txt);margin-top:4px; }
+nav { display:flex;gap:30px; }
+nav a { font-family:var(--ff-body);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--body-txt);transition:color .2s; }
+nav a:hover { color:var(--ink); }
+.header-actions { display:flex;align-items:center;gap:16px; }
+.header-phone { font-family:var(--ff-body);font-size:13px;font-weight:500;color:var(--blue); }
+.hamburger { display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none; }
+.hamburger span { display:block;width:22px;height:1.5px;background:var(--ink);border-radius:2px; }
+
+/* HERO */
+.hero { position:relative;overflow:hidden;min-height:calc(100vh - 72px);display:flex;align-items:center; }
+.hero-img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:0; }
+.hero-overlay {
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to right,rgba(250,248,245,.94) 0%,rgba(250,248,245,.78) 36%,rgba(250,248,245,.18) 62%,rgba(250,248,245,0) 100%);
+}
+.hero-content { position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:0 32px;width:100%; }
+.hero-inner { max-width:520px; }
+.eyebrow { display:inline-flex;align-items:center;gap:10px;font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:18px; }
+.eyebrow::before { content:'';width:24px;height:1px;background:var(--blue); }
+.hero-h1 { font-family:var(--ff-display);font-size:clamp(44px,5vw,72px);font-weight:400;color:var(--ink);line-height:1.1;letter-spacing:-.01em;margin-bottom:12px; }
+.hero-h1 em { font-style:italic;color:var(--blue); }
+.hero-divider { width:40px;height:1px;background:var(--stone);margin:22px 0; }
+.hero-sub { font-family:var(--ff-body);font-size:15px;font-weight:300;color:var(--body-txt);line-height:1.8;max-width:420px;margin-bottom:36px; }
+.hero-actions { display:flex;gap:14px;flex-wrap:wrap; }
+
+/* TRUST STRIP */
+.trust-strip { background:var(--white);border-top:1px solid var(--stone);border-bottom:1px solid var(--stone); }
+.trust-inner { max-width:1160px;margin:0 auto;padding:0 32px;display:flex;align-items:stretch;height:68px; }
+.trust-item { display:flex;align-items:center;gap:10px;flex:1;padding:0 20px;border-right:1px solid var(--stone); }
+.trust-item:first-child { padding-left:0; }
+.trust-item:last-child { border-right:none; }
+.trust-dot { width:5px;height:5px;background:var(--blue);border-radius:50%;flex-shrink:0; }
+.trust-label { font-family:var(--ff-body);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--body-txt);white-space:nowrap; }
+.trust-sub { font-family:var(--ff-body);font-size:11px;font-weight:300;color:var(--light-txt);white-space:nowrap; }
+
+/* SECTIONS */
+.section { padding:96px 0; }
+.section-title { font-family:var(--ff-display);font-size:clamp(32px,3.5vw,52px);font-weight:400;line-height:1.1;letter-spacing:-.01em;color:var(--ink); }
+.section-title em { font-style:italic; }
+.section-title.light { color:#fff; }
+.section-body { font-family:var(--ff-body);font-size:15px;font-weight:300;color:var(--body-txt);line-height:1.8;max-width:520px;margin-top:16px; }
+.section-body.light { color:rgba(255,255,255,.55); }
+.section-divider { width:40px;height:1px;background:var(--stone);margin:20px 0; }
+
+/* SERVICES */
+.services-bg { background:var(--cream); }
+.services-hd { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px;gap:24px;flex-wrap:wrap; }
+.services-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--stone);border:1px solid var(--stone); }
+.service-card { background:var(--white);padding:36px 30px;transition:background .2s; }
+.service-card:hover { background:var(--cream-deep); }
+.service-card:hover .service-arrow { opacity:1;transform:translateX(0); }
+.service-icon { width:36px;height:36px;background:var(--blue-soft);border-radius:50%;display:grid;place-items:center;margin-bottom:20px; }
+.service-icon svg { width:16px;height:16px;color:var(--blue); }
+.service-name { font-family:var(--ff-display);font-size:22px;font-weight:500;color:var(--ink);margin-bottom:10px;letter-spacing:-.01em; }
+.service-desc { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);line-height:1.7; }
+.service-arrow { font-size:14px;color:var(--blue);margin-top:16px;opacity:0;transform:translateX(-4px);transition:all .2s;display:block; }
+
+/* WHY US */
+.why-bg { background:var(--cream-deep); }
+.why-grid { display:grid;grid-template-columns:5fr 4fr;gap:80px;align-items:center; }
+.why-img-wrap { position:relative; }
+.why-img-main { width:100%;aspect-ratio:5/4;object-fit:cover;object-position:center center;border-radius:2px;display:block; }
+.why-credential { position:absolute;bottom:-20px;right:-20px;background:var(--white);border:1px solid var(--stone);padding:20px 24px;border-radius:2px;box-shadow:0 8px 32px rgba(28,25,22,.08); }
+.why-credential .num { font-family:var(--ff-display);font-size:36px;font-weight:400;color:var(--ink);line-height:1; }
+.why-credential .lbl { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--light-txt);margin-top:4px; }
+.why-features { margin-top:36px;display:flex;flex-direction:column;gap:0; }
+.why-feat { display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--stone); }
+.why-feat:last-child { border-bottom:none; }
+.why-feat-num { font-family:var(--ff-display);font-size:13px;font-weight:400;color:var(--blue);padding-top:2px;min-width:20px; }
+.why-feat-text strong { font-family:var(--ff-body);font-size:13px;font-weight:500;color:var(--ink);display:block;margin-bottom:4px;letter-spacing:.02em; }
+.why-feat-text span { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);line-height:1.65; }
+
+/* TEAM */
+.team-bg { background:var(--white); }
+.team-header { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;gap:24px;flex-wrap:wrap; }
+.team-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:24px; }
+.team-card { min-width:0; }
+.team-img-wrap {
+  overflow:hidden;border-radius:2px;background:var(--cream-deep);
+  aspect-ratio:2/3;
+  display:flex;align-items:center;justify-content:center;
+}
+.team-img-wrap img { width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s ease;filter:saturate(.9); }
+.team-card:hover .team-img-wrap img { transform:scale(1.04);filter:saturate(1); }
+.team-info { padding:18px 0 0; }
+.team-name { font-family:var(--ff-display);font-size:20px;font-weight:500;color:var(--ink);margin-bottom:3px; }
+.team-role { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px; }
+.team-bio { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);line-height:1.65; }
+
+.arr-btn { width:44px;height:44px;flex-shrink:0;border-radius:50%;background:var(--white);border:1px solid var(--stone);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:all .2s; }
+.arr-btn:hover { border-color:var(--blue);color:var(--blue); }
+.arr-btn svg { width:15px;height:15px; }
+
+/* TESTIMONIALS */
+.testimonials-bg { background:var(--cream); }
+.testimonials-inner { max-width:1160px;margin:0 auto;padding:96px 32px; }
+.testimonials-hd { margin-bottom:48px; }
+
+.carousel-outer { position:relative; }
+.carousel-outer::before,.carousel-outer::after {
+  content:'';position:absolute;top:0;bottom:0;width:72px;z-index:2;pointer-events:none;
+}
+.carousel-outer::before { left:0;background:linear-gradient(to right,var(--cream) 0%,transparent 100%); }
+.carousel-outer::after  { right:0;background:linear-gradient(to left, var(--cream) 0%,transparent 100%); }
+
+.carousel-viewport { overflow:hidden; }
+.carousel-track { display:flex;will-change:transform; }
+.review-card { flex:0 0 calc(33.333%);min-width:calc(33.333%);padding:0 12px;box-sizing:border-box; }
+.review-card-inner { background:var(--white);border:1px solid var(--stone);border-radius:2px;padding:36px 28px;height:100%;transition:border-color .2s; }
+.review-card-inner:hover { border-color:var(--blue); }
+.stars { color:var(--blue);font-size:13px;letter-spacing:3px;margin-bottom:20px;opacity:.65; }
+.review-text { font-family:var(--ff-display);font-size:17px;font-weight:400;color:var(--ink);line-height:1.75;margin-bottom:24px; }
+.reviewer-divider { width:28px;height:1px;background:var(--stone);margin-bottom:14px; }
+.reviewer-name { font-family:var(--ff-body);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink); }
+.reviewer-source { font-family:var(--ff-body);font-size:11px;font-weight:300;color:var(--light-txt);margin-top:3px; }
+
+.review-progress { height:2px;background:var(--stone);border-radius:2px;margin-top:32px;overflow:hidden; }
+.review-progress-fill { height:100%;background:var(--blue);border-radius:2px;transition:width .4s cubic-bezier(.4,0,.2,1);width:20%; }
+
+.carousel-controls { display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:20px; }
+.carousel-arrows { display:flex;gap:12px; }
+.carousel-google-link { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--light-txt);display:flex;align-items:center;gap:6px;transition:color .2s; }
+.carousel-google-link:hover { color:var(--blue); }
+
+/* CONTACT */
+.contact-bg { background:var(--cream-deep); }
+.contact-grid { display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start; }
+.map-embed { border-radius:2px;overflow:hidden;border:1px solid var(--stone); }
+.map-embed iframe { width:100%;height:380px;border:0;display:block; }
+.contact-block { margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--stone); }
+.contact-block.last { border-bottom:none;margin-bottom:0;padding-bottom:0; }
+.contact-lbl { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:8px; }
+.contact-val { font-family:var(--ff-display);font-size:20px;font-weight:500;color:var(--ink);display:block;margin-bottom:4px; }
+.contact-detail { font-family:var(--ff-body);font-size:14px;font-weight:300;color:var(--body-txt);line-height:1.7; }
+.hours-row { display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--stone); }
+.hours-row:last-child { border-bottom:none; }
+.hours-day { font-family:var(--ff-body);font-size:13px;font-weight:400;color:var(--ink); }
+.hours-time { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt); }
+
+/* CTA — EC Orthotics deep blue, hardcoded */
+.cta-bg { background:#1565C0; }
+.cta-inner { max-width:680px;margin:0 auto;text-align:center;padding:96px 32px; }
+.cta-eyebrow { display:inline-flex;align-items:center;gap:12px;font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:18px; }
+.cta-eyebrow::before,.cta-eyebrow::after { content:'';width:24px;height:1px;background:rgba(255,255,255,.25); }
+.cta-inner p { font-family:var(--ff-body);font-size:15px;font-weight:300;color:rgba(255,255,255,.6);margin:18px auto 36px;max-width:460px;line-height:1.8; }
+.cta-actions { display:flex;justify-content:center;gap:14px;flex-wrap:wrap; }
+
+/* FOOTER */
+footer { background:var(--cream-deep);border-top:1px solid var(--stone);padding:56px 0 32px; }
+.footer-top { display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid var(--stone); }
+.footer-brand p { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--light-txt);line-height:1.8;max-width:260px;margin-top:14px; }
+.footer-col h4 { font-family:var(--ff-body);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--light-txt);margin-bottom:18px; }
+.footer-col ul { list-style:none;display:flex;flex-direction:column;gap:10px; }
+.footer-col ul a { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);transition:color .2s; }
+.footer-col ul a:hover { color:var(--blue); }
+.footer-bottom { display:flex;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap;gap:10px; }
+.footer-bottom p { font-family:var(--ff-body);font-size:11px;color:var(--light-txt); }
+
+/* MOBILE NAV */
+.mobile-nav { position:fixed;inset:0;background:var(--cream);z-index:200;display:flex;flex-direction:column;padding:32px;transform:translateX(100%);transition:transform .3s ease; }
+.mobile-nav.open { transform:translateX(0); }
+.mobile-nav-close { align-self:flex-end;background:none;border:none;cursor:pointer;color:var(--ink);font-size:26px;line-height:1;padding:4px; }
+.mobile-nav ul { list-style:none;margin-top:48px;display:flex;flex-direction:column;gap:28px; }
+.mobile-nav ul li a { font-family:var(--ff-display);font-size:32px;font-weight:400;color:var(--ink); }
+.mobile-nav-cta { margin-top:auto; }
+.mobile-nav-cta .btn-primary { width:100%;justify-content:center;font-size:13px;padding:15px; }
+
+/* RESPONSIVE */
+@media (max-width:1024px) {
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .team-grid { grid-template-columns:repeat(2,1fr); }
+  .why-grid { grid-template-columns:1fr;gap:48px; }
+  .why-img-main { aspect-ratio:4/3; }
+  .why-credential { right:0;bottom:-16px; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+  .footer-brand { grid-column:1/-1; }
+  .review-card { flex:0 0 50%;min-width:50%; }
+}
+@media (max-width:768px) {
+  nav,.header-phone { display:none; }
+  .hamburger { display:flex; }
+  .logo-sub-text { display:none; }
+  .logo-main { font-size:14px; }
+  .logo-img { height:32px !important; width:auto !important; max-width:140px !important; }
+  .header-inner { padding:0 16px; }
+  .hero { min-height:80vh; }
+  .hero-overlay { background:linear-gradient(to bottom,rgba(250,248,245,.95) 0%,rgba(250,248,245,.82) 50%,rgba(250,248,245,.25) 100%); }
+  .hero-content { padding:0 24px; }
+  .hero-inner { max-width:100%; }
+  .trust-inner { height:auto;flex-wrap:wrap;padding:12px 24px; }
+  .trust-item { flex:1 1 48%;border-right:none;border-bottom:1px solid var(--stone);padding:10px 0; }
+  .trust-item:nth-last-child(-n+2) { border-bottom:none; }
+  .services-grid { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr;gap:40px; }
+  .footer-top { grid-template-columns:1fr; }
+  .review-card { flex:0 0 80%;min-width:80%; }
+  .section { padding:64px 0; }
+  .testimonials-inner { padding:64px 24px; }
+  .services-hd,.team-header { flex-direction:column;align-items:flex-start; }
+  .container { padding:0 24px; }
+}
+@media (max-width:480px) {
+  .team-grid { grid-template-columns:1fr; }
+  .trust-item { flex:1 1 100%; }
+  .hero-h1 { font-size:40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleNav()">&#x2715;</button>
+  <ul>
+    <li><a href="#services" onclick="toggleNav()">Services</a></li>
+    <li><a href="#why" onclick="toggleNav()">About</a></li>
+    <li><a href="#team" onclick="toggleNav()">Team</a></li>
+    <li><a href="#reviews" onclick="toggleNav()">Reviews</a></li>
+    <li><a href="#contact" onclick="toggleNav()">Contact</a></li>
+  </ul>
+  <div class="mobile-nav-cta">
+    <a href="tel:4163630409" class="btn-primary">Call (416) 363-0409</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="https://ec-orthotics.com/wp-content/uploads/2019/12/logo.jpg" alt="EC Orthotics logo" style="height:44px;width:auto;" class="logo-img">
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#why">About</a>
+      <a href="#team">Team</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:4163630409" class="header-phone">(416) 363-0409</a>
+      <a href="https://ecorthotics.janeapp.com/locations/ec-orthotics" target="_blank" rel="noopener" class="btn-primary">Book Appointment</a>
+    </div>
+    <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <img
+    class="hero-img"
+    src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoEbpgAKIH0yhR5m6QKoAFtUvIkjDXWai3q2EU1YOmECmVSJkkRV-J_c1qkC_DA5S9WrQFSJvPwoW5h4S01h3ieAR_y5LmnaOqtKNRYBFDVlR84MuAh2HmwzRE2bwpP2B4RomdWkQ=w2048-h1282-k-no"
+    alt="EC Orthotics clinic exterior at 1 Queen Street East Toronto"
+    width="2048" height="1282"
+    onerror="this.style.background='linear-gradient(135deg,#E3F2FD 0%,#BBDEFB 100%)';this.removeAttribute('src')"
+  >
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-inner">
+      <div class="eyebrow">Professional Foot Clinic &bull; Downtown Toronto</div>
+      <h1 class="hero-h1">Expert foot care,<br><em>steps from Queen Station.</em></h1>
+      <div class="hero-divider"></div>
+      <p class="hero-sub">EC Orthotics has served downtown Toronto since 2007. Custom orthotics, compression stockings, laser therapy, chiropody, and more — all under one roof on the PATH, no referral needed.</p>
+      <div class="hero-actions">
+        <a href="https://ecorthotics.janeapp.com/locations/ec-orthotics" target="_blank" rel="noopener" class="btn-primary">Book an Appointment</a>
+        <a href="tel:4163630409" class="btn-outline-dark">Call (416) 363-0409</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">Est. 2007</div><div class="trust-sub">Serving Toronto 18+ years</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">No Referral</div><div class="trust-sub">Walk in or book online</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">PATH Connected</div><div class="trust-sub">Below CIBC at Queen &amp; Yonge</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">Insurance Friendly</div><div class="trust-sub">Most extended health plans accepted</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">Treat &amp; Teach</div><div class="trust-sub">Education at every visit</div></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="services">
+  <div class="container">
+    <div class="services-hd">
+      <div>
+        <div class="eyebrow">What We Do</div>
+        <h2 class="section-title">Comprehensive foot care<br><em>for every concern.</em></h2>
+      </div>
+      <a href="https://ecorthotics.janeapp.com/locations/ec-orthotics" target="_blank" rel="noopener" class="btn-stone">Book a Consultation</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <div class="service-name">Custom Orthotics</div>
+        <div class="service-desc">Precision-cast insoles designed for your unique foot structure. Treated for plantar fasciitis, flat feet, heel pain, and sports-related conditions by licensed chiropodists.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+        <div class="service-name">Laser Therapy</div>
+        <div class="service-desc">State-of-the-art GenesisPlus laser treatment for toenail fungus, plantar warts, and soft tissue pain. Safe, effective, and virtually painless.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+        <div class="service-name">Chiropody</div>
+        <div class="service-desc">Registered chiropodists treating ingrown toenails, corns, calluses, warts, and general foot health — conservatively first, surgically when needed.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></div>
+        <div class="service-name">Compression Stockings</div>
+        <div class="service-desc">Medical-grade compression fitted by specialists. Ideal for circulation issues, varicose veins, prolonged standing, and post-surgical recovery.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+        <div class="service-name">Shockwave Therapy</div>
+        <div class="service-desc">Non-invasive acoustic wave therapy for stubborn heel pain, plantar fasciitis, and chronic soft-tissue conditions that haven't responded to other treatments.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15 5H9a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="service-name">Orthopedic Footwear</div>
+        <div class="service-desc">Curated selection of orthopedic and therapeutic footwear. Gait analysis and fitting to ensure every pair supports your specific podiatric needs.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why-bg" id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-img-wrap">
+        <img
+          class="why-img-main"
+          src="https://lh3.googleusercontent.com/p/AF1QipP_Bkch2K7XmigHqYHGDuC9KpRPGjm0PaKMXhId=w1200-h1150-k-no"
+          alt="EC Orthotics clinic interior at 1 Queen Street East Toronto"
+          width="1200" height="1150" loading="lazy"
+          style="background:#E3F2FD;"
+        >
+        <div class="why-credential">
+          <div class="num">2007</div>
+          <div class="lbl">Established in Toronto</div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Why EC Orthotics</div>
+        <h2 class="section-title">Where you leave<br><em>feeling better than you arrived.</em></h2>
+        <div class="section-divider"></div>
+        <p class="section-body">Our licensed chiropodists take the time to understand your condition, explain your options, and treat you conservatively — using the latest technology and a motto of "treat &amp; teach." You'll never feel rushed, and you'll never leave in more pain than when you came in.</p>
+        <div class="why-features">
+          <div class="why-feat">
+            <div class="why-feat-num">01</div>
+            <div class="why-feat-text"><strong>Licensed Chiropodists &amp; Foot Specialists</strong><span>All treatments performed by registered professionals. Kinesiologists on staff for biomechanical assessments and gait analysis.</span></div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-num">02</div>
+            <div class="why-feat-text"><strong>PATH-Connected, No Referral Needed</strong><span>Easily accessible from the Queen subway station or the underground PATH. Book online or walk in — no family doctor referral required.</span></div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-num">03</div>
+            <div class="why-feat-text"><strong>Latest Diagnostic &amp; Treatment Technology</strong><span>GenesisPlus fungal laser, shockwave therapy, and custom digital orthotics — the same tools used in leading podiatric clinics worldwide.</span></div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-num">04</div>
+            <div class="why-feat-text"><strong>Insurance-Friendly &amp; All Ages Welcome</strong><span>Most extended health care plans accepted. We cater to every age group — from student athletes to seniors — with care tailored to your lifestyle.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM — Staff page has no individual bios or photos; using placeholder cards with verified names from reviews -->
+<section class="section team-bg" id="team">
+  <div class="container">
+    <div class="team-header">
+      <div>
+        <div class="eyebrow">Meet the Clinic</div>
+        <h2 class="section-title">Your foot specialists<br><em>at Queen Street.</em></h2>
+      </div>
+    </div>
+
+    <div class="team-grid">
+
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--cream-deep);">
+            <svg width="52" height="52" fill="none" viewBox="0 0 24 24" stroke="#C8C0B4" stroke-width="0.9">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span style="font-family:var(--ff-body);font-size:10px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#C8C0B4">Photo coming soon</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Eddie Chan</div>
+          <div class="team-role">Chiropodist &amp; Founder</div>
+          <div class="team-bio">Eddie founded EC Orthotics in 2007 and has built the clinic's reputation for attentive, knowledgeable foot care. Patients consistently note his warmth and expertise across orthotics, footwear, and shockwave therapy.</div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--cream-deep);">
+            <svg width="52" height="52" fill="none" viewBox="0 0 24 24" stroke="#C8C0B4" stroke-width="0.9">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span style="font-family:var(--ff-body);font-size:10px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#C8C0B4">Photo coming soon</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Dr. Richard Liu</div>
+          <div class="team-role">Chiropodist</div>
+          <div class="team-bio">Richard is praised by patients for his calm, thorough approach and quick, pain-free surgical interventions — including ingrown toenail removals completed in under ten minutes with follow-up care every step of the way.</div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--cream-deep);">
+            <svg width="52" height="52" fill="none" viewBox="0 0 24 24" stroke="#C8C0B4" stroke-width="0.9">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span style="font-family:var(--ff-body);font-size:10px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#C8C0B4">Photo coming soon</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">UK Specialist</div>
+          <div class="team-role">Medical Pedicure Specialist</div>
+          <div class="team-bio">Our medical pedicure specialist brings expertise in nail assessment and treatment, including nail conditions often misdiagnosed as ingrown. Patients appreciate his precise technique and reassuring chairside manner.</div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--cream-deep);">
+            <svg width="52" height="52" fill="none" viewBox="0 0 24 24" stroke="#C8C0B4" stroke-width="0.9">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span style="font-family:var(--ff-body);font-size:10px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#C8C0B4">Photo coming soon</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">The EC Team</div>
+          <div class="team-role">Chiropodists &amp; Kinesiologists</div>
+          <div class="team-bio">EC Orthotics is staffed by a full team of registered chiropodists and kinesiologists dedicated to your foot health. We cater to all ages and specialize in pain-free treatment methods.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg" id="reviews">
+  <div class="testimonials-inner">
+    <div class="testimonials-hd">
+      <div class="eyebrow">Patient Reviews</div>
+      <h2 class="section-title">What our patients<br><em>say about their visit.</em></h2>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:12px;">
+        <span style="color:var(--blue);font-size:16px;letter-spacing:2px;">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+        <span style="font-family:var(--ff-display);font-size:22px;font-weight:500;color:var(--ink);">4.5</span>
+        <span style="font-family:var(--ff-body);font-size:12px;font-weight:300;color:var(--light-txt);">on Google Maps</span>
+      </div>
+    </div>
+
+    <div class="carousel-outer">
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">Eddie diagnosed my plantar fasciitis during what started as a casual shoe-browsing visit. He prescribed custom orthotics and I've been pain-free ever since — an amazing feeling given how active my lifestyle is. If you're ever in the downtown core, go visit EC Orthotics.</p><div class="reviewer-divider"></div><div class="reviewer-name">Patrick S.</div><div class="reviewer-source">Google</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">Dr. Richard Liu was amazing. I had an ongoing ingrown toenail and was terrified of surgery. The whole procedure took under 10 minutes, no pain whatsoever, and he was extremely caring throughout — and for weeks after too. I was back at work the next day.</p><div class="reviewer-divider"></div><div class="reviewer-name">Sarah M.</div><div class="reviewer-source">Google</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">Richard was very understanding of my needs and accommodating. He explained the differences between my old orthotics and the new ones, and the difficulties I'd been having with my feet. I would definitely go back.</p><div class="reviewer-divider"></div><div class="reviewer-name">James T.</div><div class="reviewer-source">Google</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">I have plantar fasciitis and Eddie suggested shockwave therapy. After just one session I already felt better. The staff are always helpful with shoe fitting and the orthotics Eddy made allowed me to wear flats again after years of pain.</p><div class="reviewer-divider"></div><div class="reviewer-name">Mia L.</div><div class="reviewer-source">Google</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">Conveniently located in the PATH, this clinic at the south-east corner of Yonge and Queen has got my feet doing the happy dance. EC Orthotics was a beacon of hope — clean, detailed information and a simple booking process.</p><div class="reviewer-divider"></div><div class="reviewer-name">David A.</div><div class="reviewer-source">Yelp</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-progress">
+      <div class="review-progress-fill" id="reviewProgress"></div>
+    </div>
+
+    <div class="carousel-controls">
+      <div class="carousel-arrows">
+        <button class="arr-btn" id="carouselPrev" aria-label="Previous review"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="arr-btn" id="carouselNext" aria-label="Next review"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <a href="https://www.google.com/maps/place/EC+Orthotics/@43.6525408,-79.3817036,17z" target="_blank" rel="noopener" class="carousel-google-link">View all reviews on Google Maps &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-bg" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow">Find Us</div>
+        <h2 class="section-title">Visit us on<br><em>the PATH.</em></h2>
+        <div class="section-divider"></div>
+        <div class="contact-block">
+          <div class="contact-lbl">Address</div>
+          <span class="contact-val">1 Queen Street East</span>
+          <div class="contact-detail">Concourse Level, Unit 2<br>Toronto, ON M5C 2W5<br>Steps from Queen subway · Below CIBC &amp; Starbucks · PATH connected</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-lbl">Phone</div>
+          <a href="tel:4163630409" class="contact-val" style="color:var(--blue);">(416) 363-0409</a>
+          <div class="contact-detail"><a href="mailto:info@ec-orthotics.com" style="color:var(--body-txt);">info@ec-orthotics.com</a></div>
+        </div>
+        <div class="contact-block last">
+          <div class="contact-lbl">Office Hours</div>
+          <div style="margin-top:8px;">
+            <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">9:30 am – 6:00 pm</span></div>
+            <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">12:00 pm – 5:00 pm</span></div>
+            <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">Closed</span></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;">
+          <a href="https://ecorthotics.janeapp.com/locations/ec-orthotics" target="_blank" rel="noopener" class="btn-primary">Book Appointment</a>
+          <a href="tel:4163630409" class="btn-stone">Call Now</a>
+        </div>
+      </div>
+      <div>
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2887.0!2d-79.3791287!3d43.6525408!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cb333f678379%3A0x4a6bb0a1b9efa76c!2sEC%20Orthotics!5e0!3m2!1sen!2sca!4v1710000000000!5m2!1sen!2sca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="EC Orthotics — 1 Queen Street East, Toronto" allowfullscreen></iframe>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=EC+Orthotics,+1+Queen+Street+East,+Toronto,+ON+M5C+2W5" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--light-txt);transition:color .2s;" onmouseover="this.style.color='var(--blue)'" onmouseout="this.style.color='var(--light-txt)'">Open in Google Maps &#8594;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA — hardcoded EC Orthotics deep blue, not a CSS variable -->
+<section style="background:#1565C0;">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">EC Orthotics &bull; Downtown Toronto</div>
+    <h2 class="section-title light">Ready to put your<br><em>best foot forward?</em></h2>
+    <p>No referral needed. Walk in or book online — and let our licensed chiropodists get you back on your feet, pain-free.</p>
+    <div class="cta-actions">
+      <a href="https://ecorthotics.janeapp.com/locations/ec-orthotics" target="_blank" rel="noopener" class="btn-cream">Book Online</a>
+      <a href="tel:4163630409" class="btn-outline-light" style="color:#1C1916;border-color:rgba(28,25,22,.4);">Call (416) 363-0409</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-wrap">
+          <img src="https://ec-orthotics.com/wp-content/uploads/2019/12/logo.jpg" alt="EC Orthotics" style="height:36px;width:auto;">
+        </div>
+        <p>Professional foot clinic serving downtown Toronto since 2007. Licensed chiropodists and foot specialists on the PATH, steps from Queen subway.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="https://ec-orthotics.com/orthotics/" target="_blank" rel="noopener">Custom Orthotics</a></li>
+          <li><a href="https://ec-orthotics.com/compression/" target="_blank" rel="noopener">Compression Stockings</a></li>
+          <li><a href="https://ec-orthotics.com/laser-therapy/" target="_blank" rel="noopener">Laser Therapy</a></li>
+          <li><a href="https://ec-orthotics.com/shockwave-therapy/" target="_blank" rel="noopener">Shockwave Therapy</a></li>
+          <li><a href="https://ec-orthotics.com/clinic/" target="_blank" rel="noopener">All Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clinic</h4>
+        <ul>
+          <li><a href="https://ec-orthotics.com/staff/" target="_blank" rel="noopener">Our Team</a></li>
+          <li><a href="https://ec-orthotics.com/footwear/" target="_blank" rel="noopener">Orthopedic Footwear</a></li>
+          <li><a href="https://ec-orthotics.com/faqs/" target="_blank" rel="noopener">FAQs</a></li>
+          <li><a href="https://ecorthotics.janeapp.com/locations/ec-orthotics" target="_blank" rel="noopener">Book Appointment</a></li>
+          <li><a href="https://ec-orthotics.com/contact-us/" target="_blank" rel="noopener">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 EC Orthotics &bull; 1 Queen Street East, Concourse Level, Toronto, ON M5C 2W5 &bull; (416) 363-0409</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── MOBILE NAV ── */
+  function toggleNav() {
+    var nav = document.getElementById('mobileNav');
+    nav.classList.toggle('open');
+    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+  }
+
+  /* ══════════════════════════════════════════════════════
+     REVIEWS CAROUSEL
+     REAL = 5 (five real reviews in the HTML above)
+  ══════════════════════════════════════════════════════ */
+  (function() {
+    var track    = document.getElementById('carouselTrack');
+    var prevBtn  = document.getElementById('carouselPrev');
+    var nextBtn  = document.getElementById('carouselNext');
+    var progress = document.getElementById('reviewProgress');
+    var REAL     = 5;
+    var busy     = false;
+    var realIdx  = 0;
+
+    function spv() { return window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3; }
+    function cw()  { var c = track.querySelector('.review-card'); return c ? c.offsetWidth : 0; }
+
+    function setBar(idx) {
+      progress.style.width = ((idx + 1) / REAL * 100) + '%';
+    }
+    function setPos(idx, animate) {
+      track.style.transition = animate ? 'transform .5s cubic-bezier(.4,0,.2,1)' : 'none';
+      track.style.transform  = 'translateX(-' + (idx * cw()) + 'px)';
+    }
+
+    var ci = 0;
+
+    function init() {
+      track.querySelectorAll('.clone').forEach(function(c) { c.parentNode.removeChild(c); });
+      var s    = spv();
+      var orig = track.querySelectorAll('.review-card:not(.clone)');
+      for (var i = REAL - 1; i >= REAL - s; i--) {
+        var cl = orig[i].cloneNode(true); cl.classList.add('clone');
+        track.insertBefore(cl, track.firstChild);
+      }
+      for (var j = 0; j < s; j++) {
+        var cl2 = orig[j].cloneNode(true); cl2.classList.add('clone');
+        track.appendChild(cl2);
+      }
+      ci = s; realIdx = 0;
+      setPos(ci, false);
+      setBar(0);
+    }
+
+    function step(dir) {
+      if (busy) return;
+      busy = true;
+      var s = spv();
+      ci += dir;
+      realIdx = ((realIdx + dir) % REAL + REAL) % REAL;
+      setPos(ci, true);
+      setBar(realIdx);
+      track.addEventListener('transitionend', function h() {
+        track.removeEventListener('transitionend', h);
+        busy = false;
+        if (ci >= REAL + s) { ci = s;            setPos(ci, false); }
+        if (ci <  s)        { ci = REAL + s - 1; setPos(ci, false); }
+      });
+    }
+
+    prevBtn.onclick = function() { step(-1); };
+    nextBtn.onclick = function() { step(1); };
+
+    /* Touch swipe — 40px threshold, works alongside arrows */
+    var tsX = null;
+    track.addEventListener('touchstart', function(e) { tsX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend',   function(e) {
+      if (tsX === null) return;
+      var dx = e.changedTouches[0].clientX - tsX;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      tsX = null;
+    }, { passive: true });
+
+    var rt;
+    window.addEventListener('resize', function() { clearTimeout(rt); rt = setTimeout(init, 120); });
+    init();
+  })();
+</script>
+</body>
+</html>
